@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>عيد الحب 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Arial', sans-serif;
+      background-color: #ffe6f0;
+      flex-direction: column;
+    }
+    #popup {
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+    }
+    #yesBtn { background-color: #ff4d6d; color: white; }
+    #noBtn { background-color: #ffcc00; }
+    #finalGif {
+      display: none; /* GIF مخفي في البداية */
+      margin-top: 20px;
+      width: 300px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="popup">
+  <p>هل تريدين أن تكوني حبيبتي؟ 😜</p>
+  <button id="yesBtn" onclick="yes()">أيوه ❤️</button>
+  <button id="noBtn" onmouseover="moveNo()">أفكر 😅</button>
+</div>
+
+<img id="finalGif" src="https://media1.tenor.com/m/LoqqvdlMgVsAAAAC/minions-cartoon.gif" alt="Minions GIF">
+
+<script>
+function moveNo() {
+  const no = document.getElementById('noBtn');
+  no.style.position = 'absolute';
+  no.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+  no.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+}
+
+function yes() {
+  // أخفي البوب أب
+  document.getElementById('popup').style.display = 'none';
+  // أظهر الـ GIF
+  document.getElementById('finalGif').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
